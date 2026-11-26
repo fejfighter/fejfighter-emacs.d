@@ -69,7 +69,12 @@
 						      "--background-index"))))
 
 (use-package eglot
-  :defer 2)
+  :defer 2
+  :config
+  (setq eglot-ignored-server-capabilities
+      '(:documentFormattingProvider
+        :documentRangeFormattingProvider
+        :documentOnTypeFormattingProvider)))
   ;; :custom
   ;; (eglot-events-buffer-size 0))
 
