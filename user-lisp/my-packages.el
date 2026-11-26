@@ -42,13 +42,13 @@
     (magit-process-buffer)))
 
 (advice-add 'magit-process-set-mode-line-error-status :before
-	      #'auto-display-magit-process-buffer)
+            #'auto-display-magit-process-buffer)
 (use-package magit
   :after project
   :functions bind-magit-project-status
   :bind (("C-x C-g" . magit-status)
-	 :map project-prefix-map
-	 ("m" .  magit-project-status))
+         :map project-prefix-map
+         ("m" .  magit-project-status))
   :init
   (add-to-list 'project-switch-commands '(magit-project-status "Magit") t))
 
@@ -88,7 +88,7 @@
   (corfu-indexed-mode t)
   )
 
- 
+
 (use-package kind-icon
   :defer 1
   :ensure t
@@ -118,8 +118,8 @@
 
   :bind (("M-+" . tempel-complete) ;; Alternative tempel-expand
          ("M-*" . tempel-insert)
-	 (:map tempel-map
-	       ([tab] . tempel-next)))
+         (:map tempel-map
+               ([tab] . tempel-next)))
 
   :init
 
@@ -346,9 +346,9 @@
   (vertico-posframe-mode t)
   :config
   (setq vertico-posframe-parameters
-	'((left-fringe . 8)
-	  (right-fringe . 8))
-	vertico-posframe-poshandler #'posframe-poshandler-frame-bottom-left-corner))
+        '((left-fringe . 8)
+          (right-fringe . 8))
+        vertico-posframe-poshandler #'posframe-poshandler-frame-bottom-left-corner))
 
 ;; Use the `orderless' completion style. Additionally enable
 ;; `partial-completion' for file path expansion. `partial-completion' is
@@ -372,15 +372,15 @@
   :defer 1
   :after eglot consult
   :bind (:map eglot-mode-map
-	      ([remap xref-find-apropos] . consult-eglot-symbols)
-	      ("M-g s" . eglot-code-symbols)
-	      ("M-g a" . eglot-code-actions)))
+              ([remap xref-find-apropos] . consult-eglot-symbols)
+              ("M-g s" . eglot-code-symbols)
+              ("M-g a" . eglot-code-actions)))
 
 (use-package consult-project-extra
   :bind
   (:map project-prefix-map
-	("f" . consult-project-extra-find)
-	("o" . consult-project-extra-find-other-window))
+        ("f" . consult-project-extra-find)
+        ("o" . consult-project-extra-find-other-window))
   :init
   (add-to-list 'project-switch-commands '(consult-project-extra-find "Find file") t))
 

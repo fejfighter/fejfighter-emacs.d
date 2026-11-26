@@ -10,7 +10,7 @@
 
 (use-package compile
   :bind (("<f8>" . recompile)
-	 ("C-<f8>" . compile)))
+         ("C-<f8>" . compile)))
 
 (use-package imenu
   :bind (("M-i" . imenu)))
@@ -24,8 +24,8 @@
   :after eglot
   :hook ((prog-mode . flymake-mode))
   :bind (:map flymake-mode-map
-	      ("M-p" . flymake-goto-prev-error)
-	      ("M-n" . flymake-goto-next-error)))
+              ("M-p" . flymake-goto-prev-error)
+              ("M-n" . flymake-goto-next-error)))
 
 ;; (use-package desktop
 ;;   :config
@@ -51,13 +51,13 @@
 
 (use-package project
   :bind (:map project-prefix-map
-	      ("l" . vc-print-log))
+              ("l" . vc-print-log))
   :init
   (setq project-switch-commands
-	'((project-find-regexp "Find regexp")
-	 (project-find-dir "Find directory")
-	 (project-vc-dir "VC-Dir")
-	 (project-eshell "Eshell")))
+        '((project-find-regexp "Find regexp")
+         (project-find-dir "Find directory")
+         (project-vc-dir "VC-Dir")
+         (project-eshell "Eshell")))
   )
 
 (use-package cc-mode
@@ -65,8 +65,8 @@
   :hook (((c-mode c++-mode) . eglot-ensure))
   :config
   (add-to-list 'eglot-server-programs '((c++-mode c-mode) . ("clangd"
-						      "-j=4"
-						      "--background-index"))))
+                                                      "-j=4"
+                                                      "--background-index"))))
 
 (use-package eglot
   :defer 2
@@ -95,16 +95,15 @@
 (use-package tramp
   :config
   (setq remote-file-name-inhibit-locks t
-	tramp-use-scp-direct-remote-copying t
-	remote-file-name-inhibit-auto-save-visited t
-	tramp-copy-size-limit (* 1024 1024) ;; 1MB
-	tramp-verbose 2)
+        tramp-use-scp-direct-remote-copying t
+        remote-file-name-inhibit-auto-save-visited t
+        tramp-copy-size-limit (* 1024 1024) ;; 1MB
+        tramp-verbose 2)
   )
 
 ;;;###autoload
 (defun crm-indicator (args)
   (cons (concat "[CRM] " (car args)) (cdr args)))
-
 
 (use-package emacs
   :init
@@ -121,7 +120,7 @@
 
   ;; Add prompt indicator to `completing-read-multiple'.
   ;; Alternatively try `consult-completing-read-multiple'.
-    (advice-add #'completing-read-multiple :filter-args #'crm-indicator)
+  (advice-add #'completing-read-multiple :filter-args #'crm-indicator)
 
   ;; Do not allow the cursor in the minibuffer prompt
   (setq minibuffer-prompt-properties
@@ -155,8 +154,6 @@
 
   :custom
    (auth-sources '("~/.authinfo.gpg" "~/.netrc")))
-
-
 
 ;; often build emacs from source and prefix with /usr/local
 ;; packages with emacs support normally add files to /usr/share/emacs/site-lisp.
