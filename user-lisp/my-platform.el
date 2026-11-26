@@ -25,6 +25,7 @@
 	(append exec-path
 		'((getenv "PATH")
 		  "~/.local/bin"
+		  "~/.cargo/bin"
 		  "/opt/pkg/bin"
 		  "/usr/local/bin"
 		  "/bin/"
@@ -40,6 +41,8 @@
   ;; used for compiling and calling stuff with eshell
   (setenv "PATH"
           (concat
+	   "~/.local/bin" ":"
+	   "~/.cargo/bin" ":"
            "/opt/pkg/bin" ":"
 	   "/usr/local/bin" ":"
 	   "/bin" ":"
@@ -51,6 +54,7 @@
 	(append exec-path
 		'((getenv "PATH")
 		  "~/.local/bin"
+		  "~/.cargo/bin"
 		  "/opt/pkg/bin"
 		  "/usr/local/bin"
 		  "/bin/"
