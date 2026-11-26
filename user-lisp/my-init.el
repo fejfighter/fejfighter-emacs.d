@@ -77,6 +77,16 @@
   :config
   (setq eldoc-idle-delay 1.5))
 
+(use-package speedbar
+  :defer 2
+  :ensure nil
+  :commands (speedbar speedbar-frame)
+  :config
+  ;; Optional: Show Speedbar in a side window instead of a separate frame (Emacs 31+)
+  (setq speedbar-prefer-window t)
+  (speedbar-add-supported-extension ".rs")
+  (speedbar-add-supported-extension ".toml"))
+
 (use-package tramp
   :config
   (setq remote-file-name-inhibit-locks t

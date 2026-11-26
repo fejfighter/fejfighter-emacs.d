@@ -145,6 +145,10 @@
   ;; (global-tempel-abbrev-mode)
   )
 
+(use-package breadcrumb
+  :ensure t
+  :hook (eglot-managed-mode . breadcrumb-local-mode))
+
 (use-package rust-mode
   :after eglot
   :hook (rust-mode . eglot-ensure))
